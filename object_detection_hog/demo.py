@@ -11,10 +11,10 @@ image_path = "data/test.png"
 
 def run_detector():
 
-    cell_size= 4
+    cell_size= 2
     block_size= 2
     stride= 1
-    num_bin = 15
+    num_bin = 9
     
     image = load_image(image_path, grayscale=True)
     if image is None:
