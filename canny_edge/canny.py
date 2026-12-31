@@ -32,48 +32,25 @@ def two_thresholds(magnitude:np.array):
     weak_edges=np.logical_and(threshold1<magnitude,magnitude<threshold2)
     return strong_edges,weak_edges
 
-def hysteresis(strong_edges,weak_edges):
-    height, width = strong_edges.shape
-
-    result = np.zeros_like(strong_edges)
-
-    neighbors = [(1,0),(1,1),(0,1),(-1,-1),(-1,0),(0,-1),(-1,1),(1,-1)]
-
-    for i in range (1, height-1):
-        for j in range(1, width-1):
-            if weak_edges[i,j]:
-                for dx, dy in neighbors:
-                    ni, nj = i + dx, j + dy
-                    if strong_edges[ni, nj]:
-                        result[i, j] = 1
-                        break
-        
-    result=np.logical_or(result,strong_edges)
+def hysteresis(strong_edges, weak_edges):
+    result = strong_edges.copy()
+    stack = list(zip(*np.nonzero(strong_edges)))
+    h, w = result.shape
+    while stack:
+        i, j = stack.pop()
+        for y in range(max(i-1, 0), min(i+2, h)):
+            for x in range(max(j-1, 0), min(j+2, w)):
+                if weak_edges[y, x] and not result[y, x]:
+                    result[y, x] = True
+                    stack.append((y, x))
     return result
 
-def non_max_suppression(theta,gradiant_magnitude):
-
-    height, width = theta.shape
-
-    edges=np.zeros(theta.shape)
-
-    for i in range (1,height-1):
-        for j in range(1,width-1):
-
-            if theta[i,j]==90:
-                maximum=max(gradiant_magnitude[i,j],gradiant_magnitude[i-1,j+1],gradiant_magnitude[i+1,j-1])
-
-            elif theta[i,j]==135:
-                maximum=max(gradiant_magnitude[i,j],gradiant_magnitude[i-1,j-1],gradiant_magnitude[i+1,j+1])
-
-            elif theta[i,j]==0:             
-                maximum = max(gradiant_magnitude[i,j], gradiant_magnitude[i-1,j], gradiant_magnitude[i+1,j])
-
-            elif theta[i,j]==45:
-                maximum=max(gradiant_magnitude[i,j],gradiant_magnitude[i,j+1],gradiant_magnitude[i,j-1])
-                
-            if  gradiant_magnitude[i,j]>= maximum:
-                edges[i,j]=gradiant_magnitude[i,j]
-
-
+def non_max_suppression(theta, magnitude):
+    offsets = {0: (0, 1), 45: (1, 1), 90: (1, 0), 135: (1, -1)}
+    edges = np.zeros(theta.shape)
+    for i in range(1, theta.shape[0]-1):
+        for j in range(1, theta.shape[1]-1):
+            di, dj = offsets[int(theta[i, j]) % 180]
+            if magnitude[i, j] >= max(magnitude[i+di, j+dj], magnitude[i-di, j-dj]):
+                edges[i, j] = magnitude[i, j]
     return edges

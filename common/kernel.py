@@ -94,7 +94,7 @@ def add_filter(image,mask: Kernel):
     
     padded = np.pad(image, ((center_y,mask_height-1-center_y), (center_x,mask_width-center_x-1)),
                      'constant', constant_values=0)
-    filtered_image = np.zeros_like(image)
+    filtered_image = np.zeros_like(image, dtype=np.float32)
 
     for i in range(image_height):
         for j in range(image_width):
