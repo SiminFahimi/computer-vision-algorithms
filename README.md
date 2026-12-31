@@ -196,12 +196,6 @@ Here are some sample outputs from the implemented algorithms:
 ![Detection of character "c"](results/detection_result2.png)
 
 ### HOG + Cosine Similarity
-
-Detection of "a" (works reasonably well):
 ![HOG detection of "a"](results/HOG_detection_result_A.png)
-
-Detection of "b" (misses many instances):
 ![HOG detection of "b"](results/HOG_detection_result_B.png)
-
-Detection of "c" (many false positives, mainly on similar shapes):
 ![HOG detection of "c"](results/HOG_detection_result_C.png)
