@@ -81,7 +81,6 @@ A more robust object detection pipeline using Histogram of Oriented Gradients (H
 
 ```
 computer-vision-algorithms/
-├── run.py                          # Main runner script
 ├── common/
 │   └── kernel.py                   # Gaussian & Sobel kernels + convolution
 ├── harris_corner/
@@ -158,6 +157,11 @@ This project implements a progression of object detection methods:
 
 This demonstrates the transition from raw pixel comparison to feature-based representations.
 
+## Known Limitations (HOG detector)
+
+- Works reasonably well for "a", finds few instances of "b", and gives many false positives for "c".
+- Thresholds were tuned by eye on a single test image, so this is not an accuracy evaluation.
+  
 ## Future Improvements (Ideas)
 
 Improve HOG-based object detection classifier (currently using cosine similarity)
